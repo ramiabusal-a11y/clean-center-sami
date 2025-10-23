@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني متكامل</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- Babel Standalone (for in-browser JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Sheet.js (xlsx) -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --color-primary-hue: 207; /* Base hue for blue */
+            --color-primary-saturation: 90%;
+            --color-primary-lightness: 58%;
+            
+            --color-background-hue: 222;
+            --color-background-saturation: 47%;
+            --color-background-lightness: 11%;
+
+            --color-primary: hsl(var(--color-primary-hue), var(--color-primary-saturation), var(--color-primary-lightness));
+            --color-primary-hover: hsl(var(--color-primary-hue), var(--color-primary-saturation), calc(var(--color-primary-lightness) - 5%));
+            --color-background: hsl(var(--color-background-hue), var(--color-background-saturation), var(--color-background-lightness));
+            --glass-bg: hsla(var(--color-background-hue), var(--color-background-saturation), var(--color-background-lightness), 0.6);
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-background);
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .main-bg {
+             background-color: var(--color-background);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.5); }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+        .text-primary {
+            color: var(--color-primary);
+        }
+        .border-primary {
+            border-color: var(--color-primary);
+        }
+        .ring-primary {
+            --tw-ring-color: var(--color-primary);
+        }
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-secondary:hover {
+             background-color: rgba(255, 255, 255, 0.2);
+        }
+        .btn-danger {
+            background-color: rgba(239, 68, 68, 0.7);
+        }
+        .btn-danger:hover {
+            background-color: rgba(239, 68, 68, 0.9);
+        }
+        .input-style {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+        }
+        .input-style:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-color: var(--color-primary);
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                 box-shadow: none !important;
+                 border: 1px solid #ccc !important;
+                 background: white !important;
+                 color: black !important;
+            }
+             h1, h2, h3, h4, p, span, div {
+                color: black !important;
+            }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="main-bg font-sans">
+    <div id="root"></div>
+
+    <!-- The React app will be loaded from index.tsx -->
+    <script type="text/babel" src="./index.tsx" data-type="module"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+
+{
+  "name": "full-stack-e-commerce-store",
+  "version": "1.0.0",
+  "description": "A comprehensive e-commerce application with Admin Dashboard and Storefront, built as a single-page application using React, TailwindCSS, Supabase, Cloudinary, and OpenRouter.",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo \"Open index.html in your browser to start the application.\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react",
+    "supabase",
+    "cloudinary",
+    "openrouter",
+    "ecommerce",
+    "rtl",
+    "multi-language"
+  ],
+  "author": "Senior Full-Stack Engineer",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@babel/standalone": "^7.24.0",
+    "@supabase/supabase-js": "^2.39.8",
+    "chart.js": "^4.4.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"
+  },
+  "private": true
+}
